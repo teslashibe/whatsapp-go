@@ -44,20 +44,20 @@ type Config struct {
 // Client is a WhatsApp client. Methods are safe for concurrent use after
 // Connect returns. Call Close to release resources.
 type Client struct {
-	storeDir       string
-	deviceName     string
-	confirmSends   bool
-	allowedJIDs    map[string]struct{}
-	maxMediaBytes  int64
-	logger         waLog.Logger
+	storeDir      string
+	deviceName    string
+	confirmSends  bool
+	allowedJIDs   map[string]struct{}
+	maxMediaBytes int64
+	logger        waLog.Logger
 
-	mu              sync.RWMutex
-	wmeowClient     *whatsmeow.Client
-	wmeowEpoch      uint64 // bumped each time wmeowClient is replaced
+	mu               sync.RWMutex
+	wmeowClient      *whatsmeow.Client
+	wmeowEpoch       uint64 // bumped each time wmeowClient is replaced
 	handlerInstalled bool   // true once handleEvent is registered on wmeowClient
-	logDB           *sql.DB
-	connected       bool
-	closed          bool
+	logDB            *sql.DB
+	connected        bool
+	closed           bool
 }
 
 const (
@@ -217,4 +217,3 @@ func defaultStoreDir() string {
 	// macOS / fallback: use Application Support.
 	return filepath.Join(home, "Library", "Application Support", "teslashibe", "whatsapp-go")
 }
-
