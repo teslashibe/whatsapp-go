@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/teslashibe/mcptool"
 	whatsapp "github.com/teslashibe/whatsapp-go"
 	wamcp "github.com/teslashibe/whatsapp-go/mcp"
-	"github.com/teslashibe/mcptool"
 )
 
 func TestEveryClientMethodIsWrappedOrExcluded(t *testing.T) {

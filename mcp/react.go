@@ -3,8 +3,8 @@ package mcp
 import (
 	"context"
 
-	whatsapp "github.com/teslashibe/whatsapp-go"
 	"github.com/teslashibe/mcptool"
+	whatsapp "github.com/teslashibe/whatsapp-go"
 )
 
 type ReactInput struct {

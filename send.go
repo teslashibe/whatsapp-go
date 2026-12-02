@@ -51,14 +51,14 @@ func (c *Client) SendMessage(ctx context.Context, p SendParams) error {
 		// Mirror the outgoing send into the local log so subsequent
 		// GetMessages reflects it without waiting for the echo event.
 		_ = c.upsertMessage(ctx, Message{
-			MessageID:  resp.ID,
-			ChatJID:    jid.String(),
-			SenderJID:  ownJID(wm),
-			IsFromMe:   true,
-			IsGroup:    IsGroupJID(jid.String()),
-			Body:       p.Body,
-			QuotedID:   p.QuotedID,
-			Timestamp:  time.Now(),
+			MessageID: resp.ID,
+			ChatJID:   jid.String(),
+			SenderJID: ownJID(wm),
+			IsFromMe:  true,
+			IsGroup:   IsGroupJID(jid.String()),
+			Body:      p.Body,
+			QuotedID:  p.QuotedID,
+			Timestamp: time.Now(),
 		})
 		return nil
 	})

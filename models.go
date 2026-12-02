@@ -24,19 +24,19 @@ type Chat struct {
 
 // Message is a single message stored in the local log.
 type Message struct {
-	ID           int64     `json:"id"`
-	MessageID    string    `json:"messageId"`
-	ChatJID      string    `json:"chatJid"`
-	SenderJID    string    `json:"senderJid,omitempty"`
-	SenderName   string    `json:"senderName,omitempty"`
-	IsFromMe     bool      `json:"isFromMe"`
-	IsGroup      bool      `json:"isGroup"`
-	Body         string    `json:"body,omitempty"`
-	MediaKind    MediaKind `json:"mediaKind,omitempty"`
-	MediaName    string    `json:"mediaName,omitempty"`
-	QuotedID     string    `json:"quotedMessageId,omitempty"`
-	Timestamp    time.Time `json:"timestamp"`
-	HasMedia     bool      `json:"hasMedia,omitempty"`
+	ID         int64     `json:"id"`
+	MessageID  string    `json:"messageId"`
+	ChatJID    string    `json:"chatJid"`
+	SenderJID  string    `json:"senderJid,omitempty"`
+	SenderName string    `json:"senderName,omitempty"`
+	IsFromMe   bool      `json:"isFromMe"`
+	IsGroup    bool      `json:"isGroup"`
+	Body       string    `json:"body,omitempty"`
+	MediaKind  MediaKind `json:"mediaKind,omitempty"`
+	MediaName  string    `json:"mediaName,omitempty"`
+	QuotedID   string    `json:"quotedMessageId,omitempty"`
+	Timestamp  time.Time `json:"timestamp"`
+	HasMedia   bool      `json:"hasMedia,omitempty"`
 }
 
 // Contact is a resolved address-book entry from whatsmeow's contact store.
@@ -61,27 +61,27 @@ type QRPairing struct {
 
 // StatusReport summarises the current client state.
 type StatusReport struct {
-	Paired               bool   `json:"paired"`
-	Connected            bool   `json:"connected"`
-	LoggedIn             bool   `json:"loggedIn"`
-	OwnJID               string `json:"ownJid,omitempty"`
-	DeviceName           string `json:"deviceName"`
-	StoreDir             string `json:"storeDir"`
-	MessageLogReady      bool   `json:"messageLogReady"`
-	StoredMessageCount   int64  `json:"storedMessageCount"`
-	HelpPair             string `json:"helpPair,omitempty"`
+	Paired             bool   `json:"paired"`
+	Connected          bool   `json:"connected"`
+	LoggedIn           bool   `json:"loggedIn"`
+	OwnJID             string `json:"ownJid,omitempty"`
+	DeviceName         string `json:"deviceName"`
+	StoreDir           string `json:"storeDir"`
+	MessageLogReady    bool   `json:"messageLogReady"`
+	StoredMessageCount int64  `json:"storedMessageCount"`
+	HelpPair           string `json:"helpPair,omitempty"`
 }
 
 // --- Param structs ---
 
 // ChatListParams configures ListChats.
 type ChatListParams struct {
-	Limit       int    // default 20, max 500
-	Offset      int
-	OnlyGroups  bool
-	OnlyDirect  bool
-	OnlyUnread  bool
-	NameQuery   string // optional: substring filter against display name
+	Limit      int // default 20, max 500
+	Offset     int
+	OnlyGroups bool
+	OnlyDirect bool
+	OnlyUnread bool
+	NameQuery  string // optional: substring filter against display name
 }
 
 // MessageListParams configures GetMessages.
@@ -96,8 +96,8 @@ type MessageListParams struct {
 // SearchParams configures Search.
 type SearchParams struct {
 	Query    string
-	JID      string    // optional chat filter
-	Sender   string    // optional sender filter
+	JID      string // optional chat filter
+	Sender   string // optional sender filter
 	Since    time.Time
 	Until    time.Time
 	Limit    int
@@ -107,10 +107,10 @@ type SearchParams struct {
 
 // SendParams configures SendMessage.
 type SendParams struct {
-	JID     string // required (recipient or group JID)
-	Body    string // required
+	JID      string // required (recipient or group JID)
+	Body     string // required
 	QuotedID string // optional: reply to this message ID
-	Confirm bool
+	Confirm  bool
 }
 
 // SendMediaParams configures SendMedia.
@@ -125,11 +125,11 @@ type SendMediaParams struct {
 
 // ReactParams configures React.
 type ReactParams struct {
-	JID         string // chat JID
-	MessageID   string // target message ID
-	Emoji       string // single emoji (empty = remove reaction)
-	FromMe      bool   // whether the target message is one we sent (affects key)
-	Confirm     bool
+	JID       string // chat JID
+	MessageID string // target message ID
+	Emoji     string // single emoji (empty = remove reaction)
+	FromMe    bool   // whether the target message is one we sent (affects key)
+	Confirm   bool
 }
 
 // WatchParams configures Watch.
