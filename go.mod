@@ -2,6 +2,8 @@ module github.com/teslashibe/whatsapp-go
 
 go 1.26.0
 
+toolchain go1.26.11
+
 require (
 	github.com/mdp/qrterminal/v3 v3.2.0
 	github.com/teslashibe/mcptool v0.1.0
